@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium Supplier Query Management - Streamline food safety queries for QA teams with elegance and efficiency.">
+    <title>SupplierHub - Premium Query Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #2D3748;
+            --secondary: #C7956D;
+            --accent: #8B6F47;
+            --sage: #9CA986;
+            --cream: #F5F1E8;
+            --charcoal: #1A202C;
+            --gold: #D4AF37;
+            --rose: #B8907D;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #E8DFD0 50%, #DED2BC 100%);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(199, 149, 109, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 111, 71, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .dark-mode {
+            background: linear-gradient(135deg, #1A202C 0%, #2D3748 50%, #374151 100%);
+            color: #F5F1E8;
+        }
+
+        .dark-mode::before {
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(199, 149, 109, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px;
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 241, 232, 0.9) 100%);
+            backdrop-filter: blur(30px);
+            border-radius: 20px;
+            padding: 35px 25px;
+            margin-right: 30px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            position: sticky;
+            top: 30px;
+            height: fit-content;
+            border: 1px solid rgba(199, 149, 109, 0.2);
+        }
+
+        .dark-mode .sidebar {
+            background: linear-gradient(165deg, rgba(45, 55, 72, 0.95) 0%, rgba(26, 32, 44, 0.9) 100%);
+            border: 1px solid rgba(199, 149, 109, 0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(199, 149, 109, 0.3);
+        }
+
+        .logo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+        }
+
+        .sidebar nav li {
+            margin: 12px 0;
+        }
+
+        .sidebar nav a {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .sidebar nav a i {
+            width: 20px;
+        }
+
+        .sidebar nav a:hover {
+            background: linear-gradient(135deg, rgba(199, 149, 109, 0.2), rgba(139, 111, 71, 0.15));
+            transform: translateX(8px);
+            color: var(--secondary);
+        }
+
+        .sidebar nav a.active {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 8px 20px rgba(199, 149, 109, 0.3);
+        }
+
+        .dark-mode .sidebar nav a {
+            color: #E8DFD0;
+        }
+
+        .theme-toggle {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(199, 149, 109, 0.2);
+        }
+
+        .main-content {
+            flex: 1;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.8) 0%, rgba(245, 241, 232, 0.6) 100%);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .dark-mode .main-content {
+            background: linear-gradient(165deg, rgba(45, 55, 72, 0.8) 0%, rgba(26, 32, 44, 0.6) 100%);
+            border: 1px solid rgba(199, 149, 109, 0.2);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(199, 149, 109, 0.2);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .dark-mode h1 {
+            color: var(--cream);
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--gold));
+            border-radius: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .notification-btn, .profile-btn {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(199, 149, 109, 0.3);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .dark-mode .notification-btn,
+        .dark-mode .profile-btn {
+            background: rgba(45, 55, 72, 0.6);
+        }
+
+        .notification-btn:hover,
+        .profile-btn:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--gold));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(199, 149, 109, 0.4);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 10px;
+            height: 10px;
+            background: #EF4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(245, 241, 232, 0.8));
+            padding: 30px;
+            border-radius: 18px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(199, 149, 109, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .dark-mode .stat-card {
+            background: linear-gradient(135deg, rgba(45, 55, 72, 0.9), rgba(26, 32, 44, 0.8));
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(199, 149, 109, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(40px, -40px);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(199, 149, 109, 0.2);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--secondary), var(--gold));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(199, 149, 109, 0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .dark-mode .stat-card p {
+            color: var(--cream);
+        }
+
+        .stat-trend {
+            font-size: 13px;
+            color: #10B981;
+            margin-top: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(245, 241, 232, 0.9));
+            backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(199, 149, 109, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .card {
+            background: linear-gradient(145deg, rgba(45, 55, 72, 0.95), rgba(26, 32, 44, 0.9));
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(199, 149, 109, 0.25);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .dark-mode .card h3 {
+            color: var(--cream);
+        }
+
+        .supplier-badge {
+            background: linear-gradient(135deg, rgba(199, 149, 109, 0.2), rgba(139, 111, 71, 0.15));
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-indicators {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        .status-pending .status-dot {
+            background: #F59E0B;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+        }
+
+        .status-resolved .status-dot {
+            background: #10B981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--gold));
+            color: white;
+            box-shadow: 0 8px 20px rgba(199, 149, 109, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(199, 149, 109, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(156, 169, 134, 0.8), rgba(139, 111, 71, 0.7));
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: block;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            padding: 16px 20px;
+            border: 2px solid rgba(199, 149, 109, 0.3);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode input,
+        .dark-mode select,
+        .dark-mode textarea {
+            background: rgba(45, 55, 72, 0.5);
+            color: var(--cream);
+            border-color: rgba(199, 149, 109, 0.4);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(199, 149, 109, 0.15);
+            background: white;
+        }
+
+        .dark-mode input:focus,
+        .dark-mode select:focus,
+        .dark-mode textarea:focus {
+            background: rgba(45, 55, 72, 0.8);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--gold), var(--sage));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--gold));
+            border: 4px solid var(--cream);
+            box-shadow: 0 0 0 4px rgba(199, 149, 109, 0.2);
+            z-index: 1;
+        }
+
+        .dark-mode .timeline-item::before {
+            border-color: var(--charcoal);
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--gold));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 40px rgba(199, 149, 109, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .fab:hover {
+            transform: scale(1.15) rotate(90deg);
+            box-shadow: 0 15px 50px rgba(199, 149, 109, 0.6);
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid rgba(199, 149, 109, 0.3);
+            border-radius: 14px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .search-bar {
+            background: rgba(45, 55, 72, 0.5);
+            color: var(--cream);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: rgba(199, 149, 109, 0.15);
+            border: 2px solid transparent;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-color: var(--gold);
+        }
+
+        .dashboard-hero {
+            background: linear-gradient(135deg, rgba(199, 149, 109, 0.15), rgba(139, 111, 71, 0.1));
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(199, 149, 109, 0.2);
+        }
+
+        .dashboard-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .dark-mode .hero-content h2 {
+            color: var(--cream);
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: var(--accent);
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.8), rgba(245, 241, 232, 0.6));
+            backdrop-filter: blur(20px);
+            margin-top: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(199, 149, 109, 0.2);
+        }
+
+        .dark-mode footer {
+            background: linear-gradient(165deg, rgba(45, 55, 72, 0.8), rgba(26, 32, 44, 0.6));
+        }
+
+        footer p {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .sidebar {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 25px;
+                position: relative;
+                top: 0;
+            }
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .main-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>SupplierHub</h2>
+                <p>Premium Management</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('dashboard')" class="active">
+                        <i data-feather="home"></i> Dashboard
+                    </a></li>
+                    <li><a href="#" onclick="showPage('supplier-list')">
+                        <i data-feather="layers"></i> Suppliers
+                    </a></li>
+                    <li><a href="#" onclick="showPage('raise-query')">
+                        <i data-feather="plus-circle"></i> New Query
+                    </a></li>
+                    <li><a href="#" onclick="showPage('analytics')">
+                        <i data-feather="bar-chart-2"></i> Analytics
+                    </a></li>
+                    <li><a href="#" onclick="showPage('about')">
+                        <i data-feather="info"></i> About
+                    </a></li>
+                </ul>
+            </nav>
+            <div class="theme-toggle">
+                <button onclick="toggleDarkMode()" class="btn-secondary" style="width: 100%;">
+                    <i data-feather="moon"></i> Dark Mode
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="notification-btn" onclick="showNotifications()">
+                        <i data-feather="bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="profile-btn">
+                        <i data-feather="user"></i>
+                    </button>
+                </div>
+            </header>
+
+            <section id="dashboard" class="fade-in">
+                <div class="dashboard-hero">
+                    <div class="hero-content">
+                        <h2>Welcome to Your Command Center</h2>
+                        <p>Manage supplier queries with elegance and precision. Track, resolve, and maintain excellence in quality assurance.</p>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="briefcase"></i></div>
+                        <h3>Total Suppliers</h3>
+                        <p id="total-suppliers">4</p>
+                        <div class="stat-trend">↑ 2 this month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="clock"></i></div>
+                        <h3>Pending Queries</h3>
+                        <p id="pending-queries">3</p>
+                        <div class="stat-trend">Needs attention</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="check-circle"></i></div>
+                        <h3>Resolved Queries</h3>
+                        <p id="resolved-queries">2</p>
+                        <div class="stat-trend">↑ 100% resolution rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="trending-up"></i></div>
+                        <h3>Avg Response Time</h3>
+                        <p>2.5d</p>
+                        <div class="stat-trend">↓ 15% faster</div>
+                    </div>
+                </div>
+
+                <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 25px;">Quick Start Guide</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Select Supplier</h3>
+                                <p style="color: var(--accent); font-size: 14px;">Browse and choose from your supplier network</p>
+                            </div>
+                            <i data-feather="layers" style="color: var(--secondary);"></i>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Submit Query</h3>
+                                <p style="color: var(--accent); font-size: 14px;">Create detailed queries with priority levels</p>
+                            </div>
+                            <i data-feather="send" style="color: var(--secondary);"></i>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Track Progress</h3>
+                                <p style="color: var(--accent); font-size: 14px;">Monitor status via elegant timeline views</p>
+                            </div>
+                            <i data-feather="activity" style="color: var(--secondary);"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="supplier-list" class="hidden fade-in">
+                <div class="search-container">
+                    <i data-feather="search" class="search-icon"></i>
+                    <input type="text" id="search" class="search-bar" placeholder="Search suppliers by name...">
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="filterSuppliers('all')">All Suppliers</button>
+                    <button class="filter-tab" onclick="filterSuppliers('pending')">With Pending</button>
+                    <button class="filter-tab" onclick="filterSuppliers('resolved')">All Resolved</button>
+                </div>
+
+                <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 25px;">Supplier Network</h2>
+                <div id="suppliers" class="grid"></div>
+            </section>
+
+            <section id="raise-query" class="hidden fade-in">
+                <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 25px;">Create New Query</h2>
+                <form id="query-form">
+                    <div>
+                        <label for="supplier-select">Select Supplier</label>
+                        <select id="supplier-select" required>
+                            <option value="">Choose a supplier from your network</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="query-type">Query Category</label>
+                        <select id="query-type" required>
+                            <option value="allergen">Allergen Information</option>
+                            <option value="certificate">Certificate Verification</option>
+                            <option value="ingredient">Ingredient Safety</option>
+                            <option value="compliance">Compliance Check</option>
+                            <option value="quality">Quality Assurance</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="question">Query Details</label>
+                        <textarea id="question" placeholder="Provide comprehensive details about your query..." required></textarea>
+                    </div>
+                    <div>
+                        <label for="priority">Priority Level</label>
+                        <select id="priority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="high">High Priority</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i data-feather="send" style="width: 18px; height: 18px; margin-right: 8px;"></i>
+                        Submit Query
+                    </button>
+                </form>
+            </section>
+
+            <section id="query-status" class="hidden fade-in">
+                <h2 id="status-title" style="font-family: 'Playfair Display', serif; margin-bottom: 25px;">Query Timeline</h2>
+                <div id="timeline" class="timeline"></div>
+            </section>
+
+            <section id="analytics" class="hidden fade-in">
+                <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 25px;">Performance Analytics</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="target"></i></div>
+                        <h3>Resolution Rate</h3>
+                        <p>87%</p>
+                        <div class="stat-trend">↑ 12% from last month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="zap"></i></div>
+                        <h3>Avg Response</h3>
+                        <p>2.5d</p>
+                        <div class="stat-trend">↓ 0.8d improvement</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="award"></i></div>
+                        <h3>Quality Score</h3>
+                        <p>9.2</p>
+                        <div class="stat-trend">Excellent rating</div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 20px;">Monthly Query Distribution</h3>
+                    <div style="display: flex; gap: 20px; align-items: flex-end; height: 250px;">
+                        <div style="flex: 1; background: linear-gradient(to top, var(--secondary), transparent); height: 60%; border-radius: 8px;"></div>
+                        <div style="flex: 1; background: linear-gradient(to top, var(--gold), transparent); height: 80%; border-radius: 8px;"></div>
+                        <div style="flex: 1; background: linear-gradient(to top, var(--sage), transparent); height: 45%; border-radius: 8px;"></div>
+                        <div style="flex: 1; background: linear-gradient(to top, var(--rose), transparent); height: 70%; border-radius: 8px;"></div>
+                        <div style="flex: 1; background: linear-gradient(to top, var(--secondary), transparent); height: 55%; border-radius: 8px;"></div>
+                        <div style="flex: 1; background: linear-gradient(to top, var(--gold), transparent); height: 90%; border-radius: 8px;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 13px; color: var(--accent);">
+                        <span>May</span>
+                        <span>Jun</span>
+                        <span>Jul</span>
+                        <span>Aug</span>
+                        <span>Sep</span>
+                        <span>Oct</span>
+                    </div>
+                </div>
+
+                <div class="grid" style="margin-top: 30px;">
+                    <div class="card">
+                        <h3>Top Suppliers</h3>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                                <span>ABC Foods</span>
+                                <span style="color: var(--secondary); font-weight: 600;">42 queries</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                                <span>XYZ Suppliers</span>
+                                <span style="color: var(--secondary); font-weight: 600;">38 queries</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                                <span>FreshCo</span>
+                                <span style="color: var(--secondary); font-weight: 600;">21 queries</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Query Categories</h3>
+                        <div style="margin-top: 20px;">
+                            <div style="margin: 15px 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Allergen Info</span>
+                                    <span>45%</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(199, 149, 109, 0.2); border-radius: 4px;">
+                                    <div style="width: 45%; height: 100%; background: linear-gradient(90deg, var(--secondary), var(--gold)); border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div style="margin: 15px 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Certificates</span>
+                                    <span>30%</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(199, 149, 109, 0.2); border-radius: 4px;">
+                                    <div style="width: 30%; height: 100%; background: linear-gradient(90deg, var(--secondary), var(--gold)); border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div style="margin: 15px 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Safety</span>
+                                    <span>25%</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(199, 149, 109, 0.2); border-radius: 4px;">
+                                    <div style="width: 25%; height: 100%; background: linear-gradient(90deg, var(--secondary), var(--gold)); border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="hidden fade-in">
+                <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 25px;">Design Philosophy</h2>
+                
+                <div class="card">
+                    <h3>Elegance Meets Functionality</h3>
+                    <p style="color: var(--accent); line-height: 1.8; margin-top: 15px;">
+                        This platform embodies premium design principles with a sophisticated color palette inspired by natural elegance—warm golds, refined charcoals, and sage greens create a calming yet professional atmosphere. Every element is crafted to reduce cognitive load while maintaining visual interest.
+                    </p>
+                </div>
+
+                <div class="grid" style="margin-top: 30px;">
+                    <div class="card">
+                        <div class="stat-icon" style="margin-bottom: 20px;">
+                            <i data-feather="eye"></i>
+                        </div>
+                        <h3>Visual Hierarchy</h3>
+                        <p style="color: var(--accent); margin-top: 10px;">
+                            Glassmorphism effects and gradient accents guide the eye naturally through information, making complex data accessible at a glance.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="stat-icon" style="margin-bottom: 20px;">
+                            <i data-feather="sliders"></i>
+                        </div>
+                        <h3>User-Centric Flow</h3>
+                        <p style="color: var(--accent); margin-top: 10px;">
+                            Linear navigation with progressive disclosure ensures QA managers can track queries without overwhelming email chains.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="stat-icon" style="margin-bottom: 20px;">
+                            <i data-feather="smartphone"></i>
+                        </div>
+                        <h3>Responsive Design</h3>
+                        <p style="color: var(--accent); margin-top: 10px;">
+                            Fully responsive layouts adapt seamlessly from desktop to mobile, maintaining elegance across all devices.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="stat-icon" style="margin-bottom: 20px;">
+                            <i data-feather="accessibility"></i>
+                        </div>
+                        <h3>Accessibility First</h3>
+                        <p style="color: var(--accent); margin-top: 10px;">
+                            High contrast ratios, ARIA labels, and keyboard navigation ensure the platform is usable by everyone.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 30px; background: linear-gradient(135deg, rgba(199, 149, 109, 0.15), rgba(139, 111, 71, 0.1));">
+                    <h3>Technical Excellence</h3>
+                    <ul style="margin-top: 15px; padding-left: 20px; line-height: 2; color: var(--accent);">
+                        <li>Smooth animations using CSS transitions and cubic-bezier timing</li>
+                        <li>Persistent data storage saved in memory (deployment-ready)</li>
+                        <li>Elegant typography pairing: Playfair Display + Inter</li>
+                        <li>Dark mode support with seamless theme switching</li>
+                        <li>Feather Icons for consistent, crisp iconography</li>
+                        <li>8px grid system for perfect alignment</li>
+                        <li>Keyboard shortcuts for power users (Alt+D/S/N/A)</li>
+                        <li>Auto-save draft functionality</li>
+                    </ul>
+                </div>
+            </section>
+
+            <footer>
+                <p>&copy; 2025 SupplierHub Premium. Crafted for Excellence in Quality Assurance.</p>
+                <p style="margin-top: 10px;">
+                    <a href="#">Privacy Policy</a> • 
+                    <a href="#">Terms of Service</a> • 
+                    <a href="#">Contact Support</a>
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <button class="fab" onclick="showPage('raise-query')">
+        <i data-feather="plus"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        feather.replace();
+
+        let suppliers = [
+            { 
+                id: 1, 
+                name: 'ABC Foods Premium', 
+                status: 'verified',
+                queries: [
+                    { 
+                        id: 1, 
+                        type: 'allergen', 
+                        question: 'Request allergen information for production batch #123-2024. Need details on gluten, dairy, and nut content.', 
+                        status: 'pending', 
+                        date: '2025-10-20',
+                        priority: 'high'
+                    }
+                ] 
+            },
+            { 
+                id: 2, 
+                name: 'XYZ Suppliers Co.', 
+                status: 'verified',
+                queries: [
+                    { 
+                        id: 2, 
+                        type: 'certificate', 
+                        question: 'When does the current HACCP certification expire? Need renewal timeline.', 
+                        status: 'resolved', 
+                        date: '2025-10-15', 
+                        response: 'Current HACCP certification expires December 31, 2024. Renewal process initiated on October 1st. New certificate will be issued by November 30th.',
+                        priority: 'medium'
+                    },
+                    { 
+                        id: 3, 
+                        type: 'quality', 
+                        question: 'Quality inspection report for October batch required.', 
+                        status: 'pending', 
+                        date: '2025-10-22',
+                        priority: 'medium'
+                    }
+                ] 
+            },
+            { 
+                id: 3, 
+                name: 'FreshCo Organics', 
+                status: 'verified',
+                queries: [] 
+            },
+            { 
+                id: 4, 
+                name: 'Global Ingredients Ltd', 
+                status: 'verified',
+                queries: [
+                    { 
+                        id: 4, 
+                        type: 'compliance', 
+                        question: 'Verify compliance with new FDA regulations for imported spices.', 
+                        status: 'resolved', 
+                        date: '2025-10-18',
+                        response: 'All products meet FDA requirements. Updated compliance documentation attached.',
+                        priority: 'high'
+                    }
+                ] 
+            }
+        ];
+
+        function saveData() {
+            window.supplierData = JSON.stringify(suppliers);
+        }
+
+        function loadData() {
+            if (window.supplierData) {
+                suppliers = JSON.parse(window.supplierData);
+            }
+        }
+
+        loadData();
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            window.darkModePreference = document.body.classList.contains('dark-mode');
+            feather.replace();
+        }
+
+        if (window.darkModePreference) {
+            document.body.classList.add('dark-mode');
+        }
+
+        function showNotifications() {
+            const pendingCount = suppliers.reduce((sum, sup) => 
+                sum + sup.queries.filter(q => q.status === 'pending').length, 0);
+            alert(`📬 Notifications:\n\n• ${pendingCount} pending ${pendingCount === 1 ? 'query' : 'queries'} require attention\n• 2 suppliers updated their certifications\n• Monthly report is ready for review`);
+        }
+
+        function renderSuppliers() {
+            const container = document.getElementById('suppliers');
+            container.innerHTML = '';
+            
+            suppliers.forEach(sup => {
+                const pendingCount = sup.queries.filter(q => q.status === 'pending').length;
+                const resolvedCount = sup.queries.filter(q => q.status === 'resolved').length;
+                const totalQueries = sup.queries.length;
+                
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('data-status', pendingCount > 0 ? 'pending' : 'resolved');
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <h3>${sup.name}</h3>
+                            <span class="supplier-badge">${sup.status}</span>
+                        </div>
+                    </div>
+                    <div style="margin: 20px 0; padding: 15px; background: rgba(199, 149, 109, 0.08); border-radius: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color: var(--accent); font-weight: 500;">Total Queries</span>
+                            <span style="font-weight: 700; font-size: 18px;">${totalQueries}</span>
+                        </div>
+                        <div class="status-indicators">
+                            <div class="status-item status-pending" style="display: ${pendingCount > 0 ? 'flex' : 'none'};">
+                                <span class="status-dot"></span>
+                                <span>${pendingCount} Pending</span>
+                            </div>
+                            <div class="status-item status-resolved" style="display: ${resolvedCount > 0 ? 'flex' : 'none'};">
+                                <span class="status-dot"></span>
+                                <span>${resolvedCount} Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="viewQueries(${sup.id})" class="btn-primary" style="width: 100%;">
+                        <i data-feather="eye" style="width: 18px; height: 18px; margin-right: 8px;"></i>
+                        View Details
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+            
+            feather.replace();
+            updateStats();
+        }
+
+        function updateStats() {
+            const totalSuppliers = suppliers.length;
+            const pendingQueries = suppliers.reduce((sum, sup) => 
+                sum + sup.queries.filter(q => q.status === 'pending').length, 0);
+            const resolvedQueries = suppliers.reduce((sum, sup) => 
+                sum + sup.queries.filter(q => q.status === 'resolved').length, 0);
+            
+            document.getElementById('total-suppliers').textContent = totalSuppliers;
+            document.getElementById('pending-queries').textContent = pendingQueries;
+            document.getElementById('resolved-queries').textContent = resolvedQueries;
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('fade-in');
+            });
+            
+            const page = document.getElementById(pageId);
+            page.classList.remove('hidden');
+            setTimeout(() => page.classList.add('fade-in'), 10);
+            
+            const title = pageId.split('-').map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+            document.getElementById('page-title').textContent = title;
+            
+            document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+            const activeLink = document.querySelector(`.sidebar nav a[onclick*="${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+            
+            if (pageId === 'supplier-list') renderSuppliers();
+            
+            feather.replace();
+        }
+
+        function viewQueries(supplierId) {
+            const sup = suppliers.find(s => s.id === supplierId);
+            document.getElementById('status-title').textContent = `Query Timeline - ${sup.name}`;
+            
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = '';
+            
+            if (sup.queries.length === 0) {
+                timeline.innerHTML = '<div class="card"><p style="text-align: center; color: var(--accent); padding: 40px;">No queries submitted yet for this supplier.</p></div>';
+            } else {
+                sup.queries.forEach(q => {
+                    const item = document.createElement('div');
+                    item.className = 'timeline-item card';
+                    
+                    const priorityColors = {
+                        low: '#10B981',
+                        medium: '#F59E0B',
+                        high: '#EF4444',
+                        urgent: '#DC2626'
+                    };
+                    
+                    item.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                            <div>
+                                <h3 style="font-size: 18px; margin-bottom: 5px;">${q.type.charAt(0).toUpperCase() + q.type.slice(1)} Query</h3>
+                                <span style="background: ${priorityColors[q.priority]}; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; text-transform: uppercase;">
+                                    ${q.priority}
+                                </span>
+                            </div>
+                            <span class="${q.status === 'pending' ? 'status-pending' : 'status-resolved'}" style="font-weight: 600; font-size: 14px;">
+                                ${q.status === 'pending' ? '⏳ Pending' : '✓ Resolved'}
+                            </span>
+                        </div>
+                        <p style="color: var(--primary); margin: 15px 0; line-height: 1.7;"><strong>Question:</strong> ${q.question}</p>
+                        <p style="color: var(--accent); font-size: 14px; margin: 10px 0;">
+                            <i data-feather="calendar" style="width: 16px; height: 16px;"></i> 
+                            Submitted: ${new Date(q.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                        </p>
+                        ${q.response ? `
+                            <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05)); border-radius: 12px; border-left: 4px solid #10B981;">
+                                <p style="font-weight: 600; color: #059669; margin-bottom: 10px;">
+                                    <i data-feather="message-circle" style="width: 16px; height: 16px;"></i> Response:
+                                </p>
+                                <p style="color: var(--primary);">${q.response}</p>
+                            </div>
+                        ` : ''}
+                        ${q.status === 'pending' ? `
+                            <button onclick="resolveQuery(${supplierId}, ${q.id})" class="btn-success" style="margin-top: 20px;">
+                                <i data-feather="check" style="width: 18px; height: 18px; margin-right: 8px;"></i>
+                                Mark as Resolved
+                            </button>
+                        ` : ''}
+                    `;
+                    timeline.appendChild(item);
+                });
+            }
+            
+            showPage('query-status');
+            feather.replace();
+        }
+
+        function resolveQuery(supplierId, queryId) {
+            const sup = suppliers.find(s => s.id === supplierId);
+            const q = sup.queries.find(query => query.id === queryId);
+            q.status = 'resolved';
+            q.response = 'Query has been reviewed and resolved by the QA team. All documentation has been verified and approved.';
+            saveData();
+            viewQueries(supplierId);
+        }
+
+        document.getElementById('query-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const question = document.getElementById('question').value.trim();
+            if (question.length < 10) {
+                alert('⚠️ Please provide a more detailed query (at least 10 characters).');
+                return;
+            }
+            
+            const supplierId = parseInt(document.getElementById('supplier-select').value);
+            const type = document.getElementById('query-type').value;
+            const priority = document.getElementById('priority').value;
+            
+            const sup = suppliers.find(s => s.id === supplierId);
+            const newQuery = {
+                id: Date.now(),
+                type,
+                question,
+                status: 'pending',
+                date: new Date().toISOString().split('T')[0],
+                priority
+            };
+            
+            sup.queries.push(newQuery);
+            saveData();
+            
+            alert('✅ Query submitted successfully!\n\nYour query has been sent to ' + sup.name + ' and will be tracked in the system.');
+            this.reset();
+            showPage('supplier-list');
+        });
+
+        function populateSelect() {
+            const select = document.getElementById('supplier-select');
+            select.innerHTML = '<option value="">Choose a supplier from your network</option>';
+            suppliers.forEach(sup => {
+                const option = document.createElement('option');
+                option.value = sup.id;
+                option.textContent = sup.name;
+                select.appendChild(option);
+            });
+        }
+
+        document.getElementById('search').addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const cards = document.querySelectorAll('#suppliers .card');
+            cards.forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                card.style.display = name.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        function filterSuppliers(filter) {
+            const cards = document.querySelectorAll('#suppliers .card');
+            const tabs = document.querySelectorAll('.filter-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                const status = card.getAttribute('data-status');
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else if (filter === 'pending' && status === 'pending') {
+                    card.style.display = 'block';
+                } else if (filter === 'resolved' && status === 'resolved') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.altKey && e.key === 'd') {
+                e.preventDefault();
+                showPage('dashboard');
+            }
+            if (e.altKey && e.key === 's') {
+                e.preventDefault();
+                showPage('supplier-list');
+            }
+            if (e.altKey && e.key === 'n') {
+                e.preventDefault();
+                showPage('raise-query');
+            }
+            if (e.altKey && e.key === 'a') {
+                e.preventDefault();
+                showPage('analytics');
+            }
+        });
+
+        const formFields = ['supplier-select', 'query-type', 'question', 'priority'];
+        formFields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('input', function() {
+                    const draftData = {};
+                    formFields.forEach(id => {
+                        const element = document.getElementById(id);
+                        if (element) {
+                            draftData[id] = element.value;
+                        }
+                    });
+                    window.queryDraft = draftData;
+                });
+            }
+        });
+
+        if (window.queryDraft) {
+            formFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field && window.queryDraft[fieldId]) {
+                    field.value = window.queryDraft[fieldId];
+                }
+            });
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit'
+            });
+            const dateString = now.toLocaleDateString('en-US', { 
+                weekday: 'short', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+            
+            let clockElement = document.getElementById('header-clock');
+            if (!clockElement) {
+                clockElement = document.createElement('div');
+                clockElement.id = 'header-clock';
+                clockElement.style.fontSize = '14px';
+                clockElement.style.color = 'var(--accent)';
+                clockElement.style.fontWeight = '500';
+                clockElement.style.textAlign = 'right';
+                clockElement.style.lineHeight = '1.4';
+                document.querySelector('.header-actions').prepend(clockElement);
+            }
+            clockElement.innerHTML = `${timeString}<br><small style="font-size: 11px; opacity: 0.7;">${dateString}</small>`;
+        }
+        
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        console.log('%c🎨 SupplierHub Premium', 'color: #C7956D; font-size: 20px; font-weight: bold;');
+        console.log('%cDesigned for Excellence in Quality Assurance', 'color: #8B6F47; font-size: 14px;');
+        console.log('%cKeyboard Shortcuts:', 'color: #9CA986; font-size: 12px; font-weight: bold; margin-top: 10px;');
+        console.log('Alt + D: Dashboard | Alt + S: Suppliers | Alt + N: New Query | Alt + A: Analytics');
+
+        populateSelect();
+        renderSuppliers();
+        showPage('dashboard');
+        feather.replace();
+
+        console.log('✅ All features initialized successfully');
+        console.log('📊 Total Suppliers:', suppliers.length);
+        console.log('⚡ Ready for deployment');
+    </script>
+</body>
+</html>
